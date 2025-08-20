@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>G. Mariselvam — Embedded Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#12263a;
+      --muted:#5e7184;
+      --brand:#2a9d8f;
+      --brand-2:#00b4d8;
+      --accent:#ff8a5b;
+      --bg:#f7fbff;
+      --card:#ffffff;
+      --ring: 24, 164, 147;
+    }
+    *{box-sizing:border-box}
+    html,body{scroll-behavior:smooth}
+    body{font-family:Outfit,system-ui,Segoe UI,Roboto,Helvetica,Arial; background:var(--bg); color:var(--ink)}
+    .navbar{background:rgba(255,255,255,.8)!important; backdrop-filter: blur(8px); border-bottom:1px solid rgba(0,0,0,.06)}
+    .section{padding:96px 0}
+    .section-title{font-weight:800; font-size:clamp(1.6rem,3vw,2.4rem)}
+    .subtitle{color:var(--muted)}
+    .btn-brand{background:linear-gradient(90deg,var(--brand),var(--brand-2)); color:#fff; border:0; box-shadow:0 10px 24px rgba(0,180,216,.25)}
+    .btn-brand:hover{transform:translateY(-2px); color:#fff}
+    .cardx{background:var(--card); border-radius:22px; border:1px solid rgba(0,0,0,.06); box-shadow:0 10px 25px rgba(2, 64, 89,.04)}
+    .hero{position:relative; min-height:100vh; display:grid; place-items:center; overflow:hidden}
+    .hero .waves{position:absolute; inset:0; z-index:0;}
+    .hero .content{position:relative; z-index:1}
+    /* Avatar ring */
+    .photo-ring{width:200px; height:200px; margin-inline:auto; padding:7px; border-radius:50%;
+      background: conic-gradient(from 0deg, rgba(var(--ring),1), #00b4d8, #90e0ef, rgba(255,138,91,.9), rgba(var(--ring),1));
+      animation: spin 8s linear infinite;}
+    .photo{width:100%; height:100%; object-fit:cover; border-radius:50%; border:4px solid #fff; box-shadow:0 12px 30px rgba(0,0,0,.1)}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    /* Floating action */
+    .fab{position:fixed; right:20px; bottom:20px; z-index:50}
+    .fab .btn{border-radius:999px; padding:.9rem 1.2rem}
+    /* Feature pills */
+    .pill{border:1px solid rgba(0,0,0,.08); border-radius:999px; padding:10px 14px; margin:6px; background:#fff}
+    /* Timeline */
+    .timeline{position:relative; padding-left:26px}
+    .timeline:before{content:""; position:absolute; left:9px; top:0; bottom:0; width:2px; background:linear-gradient(#a8dadc,#00b4d8)}
+    .dot{position:absolute; left:-2px; width:14px; height:14px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px rgba(255,138,91,.25)}
+    /* Swiper */
+    .swiper{padding:10px}
+    .swiper-slide{height:auto}
+    .proj-card{overflow:hidden}
+    .proj-card img{transition:transform .3s}
+    .proj-card:hover img{transform:scale(1.06)}
+    /* Reveal animations via CSS (in addition to GSAP) */
+    .reveal{opacity:0; transform:translateY(20px)}
+    .reveal.show{opacity:1; transform:none; transition:.8s ease}
+    /* Light card hover */
+    .cardx:hover{transform:translateY(-4px); transition:.3s}
+    footer{background:#fff; border-top:1px solid rgba(0,0,0,.06)}
+    #projects img, 
+    #certs img, 
+    #internships img, 
+    #about img 
+    { width: 100%; height: 450px; 
+        /* Fixed height for consistency */ object-fit: cover; 
+        /* Crop while keeping aspect ratio */ border-radius: 12px; 
+        /* Rounded corners */ display: block; background: #f2f2f2;
+         /* fallback background */ 
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#home" style="color:var(--brand)">
+        <i class="bi bi-cpu"></i> G. Mariselvam
+      </a>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#internships">Internships</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#certs">Certificates</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header id="home" class="hero">
+    <!-- SVG waves background (bright) -->
+    <svg class="waves" viewBox="0 0 1440 800" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="g1" x1="0" x2="1">
+          <stop offset="0%" stop-color="#e0fbfc"/>
+          <stop offset="100%" stop-color="#caf0f8"/>
+        </linearGradient>
+        <linearGradient id="g2" x1="0" x2="1">
+          <stop offset="0%" stop-color="#a8dadc"/>
+          <stop offset="100%" stop-color="#00b4d8"/>
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="800" fill="url(#g1)"></rect>
+      <path d="M0,600 C300,540 420,700 720,650 C1020,600 1110,580 1440,640 L1440,800 L0,800Z" fill="url(#g2)" opacity="0.35">
+        <animate attributeName="d" dur="9s" repeatCount="indefinite"
+          values="M0,600 C300,540 420,700 720,650 C1020,600 1110,580 1440,640 L1440,800 L0,800Z;
+                  M0,620 C280,560 440,680 720,630 C1000,580 1140,600 1440,620 L1440,800 L0,800Z;
+                  M0,600 C300,540 420,700 720,650 C1020,600 1110,580 1440,640 L1440,800 L0,800Z"/>
+      </path>
+    </svg>
+
+    <div class="content container text-center">
+      <div class="photo-ring mb-4 reveal"><img class="photo" src="mariselvam.png" alt="G. Mariselvam"></div>
+      <h1 class="fw-bold display-5 reveal">G. Mariselvam</h1>
+      <p class="subtitle fs-5 reveal">Kovilpatti, Tamil Nadu • Embedded Systems & IoT</p>
+      <h2 id="typed" class="fw-bold" style="color:#0b7285"></h2>
+      <div class="mt-4 d-flex gap-2 justify-content-center flex-wrap reveal">
+        <a href="#projects" class="btn btn-brand btn-lg">Explore Projects</a>
+        <a href="My Resume Edited on May 2025  (1).pdf" class="btn btn-outline-dark btn-lg" download>Download Resume</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="about" class="section">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+          <div class="cardx p-4 reveal">
+            <h3 class="section-title mb-2">About Me</h3>
+            <p class="subtitle">Final-year <b>ECE</b> student & aspiring <b>Embedded Systems / IoT Engineer</b> with hands-on work across <b>STM32</b>, <b>ESP32</b>, <b>MSP430</b>, sensors/actuators, and cloud dashboards. I love turning real-world problems into working prototypes.</p>
+            <ul class="list-unstyled mt-3">
+              <li>📍 Kovilpatti, Tamil Nadu</li>
+              <li>✉️ mariselvam1004@gmail.com</li>
+              <li>📞 +91 82209 93528</li>
+              <li>🔗 LinkedIn: /in/mariselvam-ganesan-9192a12a0</li>
+              <li>🐙 GitHub: github.com/mariselvamganesan222</li>
+            </ul>
+            <div class="d-flex flex-wrap mt-2">
+              <span class="pill">Embedded C</span><span class="pill">STM32CubeIDE</span><span class="pill">ESP32</span>
+              <span class="pill">ThingSpeak</span><span class="pill">Proteus</span><span class="pill">Wokwi</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <img class="w-100 rounded-4 shadow-sm reveal" src="mariselvam.png" alt="Hero Project">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="internships" class="section">
+    <div class="container">
+      <h3 class="section-title text-center mb-4">Internship Experience</h3>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="cardx p-4 timeline reveal">
+            <div class="position-relative ps-3 mb-4">
+              <span class="dot" style="top:6px"></span>
+              <h5 class="mb-1">Embedded Systems & IoT Intern — <span style="color:#0b7285">Taras Systems and Solution</span></h5>
+              <div class="subtitle">Dec 2024 – May 2025 • 6 months</div>
+              <p class="mb-0">Sensor interfacing, debugging, wireless protocols, and microcontroller-based system design.</p>
+            </div>
+            <div class="position-relative ps-3">
+              <span class="dot" style="top:6px"></span>
+              <h5 class="mb-1">Embedded Systems & AI/IoT Intern — <span style="color:#0b7285">NSIC Technical Services Centre, Chennai</span></h5>
+              <div class="subtitle">Jun 2024 – Jul 2024</div>
+              <p class="mb-0">Government-certified hands-on hardware, real-time apps, IoT module integration.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <img class="w-100 rounded-4 shadow-sm reveal" src="taras.jpeg" alt="Internship visual">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="section">
+    <div class="container">
+      <h3 class="section-title text-center mb-4">Skills</h3>
+      <div class="row g-3">
+        <div class="col-md-3"><div class="cardx p-4 text-center reveal">C / C++ / Embedded C</div></div>
+        <div class="col-md-3"><div class="cardx p-4 text-center reveal">STM32 / MSP430</div></div>
+        <div class="col-md-3"><div class="cardx p-4 text-center reveal">ESP32 / Wi‑Fi</div></div>
+        <div class="col-md-3"><div class="cardx p-4 text-center reveal">ThingSpeak / Blynk</div></div>
+        <div class="col-md-3"><div class="cardx p-4 text-center reveal">Proteus / Wokwi</div></div>
+        <div class="col-md-3"><div class="cardx p-4 text-center reveal">STM32CubeIDE / CCS</div></div>
+        <div class="col-md-3"><div class="cardx p-4 text-center reveal">Git / GitHub</div></div>
+        <div class="col-md-3"><div class="cardx p-4 text-center reveal">VLSI Basics</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="container">
+      <h3 class="section-title text-center mb-4">Projects</h3>
+      <div class="swiper mySwiper reveal">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <div class="cardx proj-card p-3">
+              <img class="w-100 rounded-3 mb-3" src="groundnut.jpg" alt="Groundnut Dryer">
+              <h5>IoT Groundnut Storage & Drying (ESP32)</h5>
+              <p class="subtitle">DHT22, HX711, servo tray rotation, 2‑relay fan/heater logic, ThingSpeak & alerts.</p>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="cardx proj-card p-3">
+              <img class="w-100 rounded-3 mb-3" src="ration.jpeg" alt="Ration Dispenser">
+              <h5>Smart IoT‑Based Ration Dispenser</h5>
+              <p class="subtitle">ESP32 + HX711 + 4x4 Keypad + I2C LCD; user validation, stock alerts, analytics.</p>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="cardx proj-card p-3">
+              <img class="w-100 rounded-3 mb-3" src="stone.jpeg" alt="Air Quality">
+              <h5>Stand‑Alone Air Pollution Monitor (STM32)</h5>
+              <p class="subtitle">MQ135, LM35, LDR; offline, on-device alerting and display for stone‑crusher plants.</p>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certs" class="section">
+    <div class="container">
+      <h3 class="section-title text-center mb-4">Certificates</h3>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <a href="taras.jpeg" class="glightbox"><img class="w-100 rounded-4 shadow-sm" src="taras.jpeg" alt="Taras Internship"></a>
+        <h4>Taras systems Internship</h4>
+        </div>
+        <div class="col-md-6">
+          <a href="nsic.jpeg" class="glightbox"><img class="w-100 rounded-4 shadow-sm" src="nsic.jpeg" alt="NSIC Internship"></a>
+        <h4>NSIC Internship</h4>
+        </div>
+        <div class="col-md-4">
+          <a href="c cert.jpeg" class="glightbox"><img class="w-100 rounded-4 shadow-sm" src="c cert.jpeg" alt="Infosys C"></a>
+        <h4>C certification</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="section">
+    <div class="container">
+      <h3 class="section-title text-center mb-4">Education</h3>
+      <div class="row g-4">
+        <div class="col-md-6"><div class="cardx p-4 reveal"><h5>PSR Engineering College — B.E. ECE</h5><div class="subtitle">2022 – Present • CGPA ~ 8.45</div></div></div>
+        <div class="col-md-3"><div class="cardx p-4 reveal"><h5>HSC — Nadar Hr. Sec. School</h5><div class="subtitle">2020 – 2022 • 82.3%</div></div></div>
+        <div class="col-md-3"><div class="cardx p-4 reveal"><h5>SSLC — Nadar Hr. Sec. School</h5><div class="subtitle">2019 – 2020 • 62.6%</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+          <h3 class="section-title mb-2">Let’s Build Something</h3>
+          <p class="subtitle">Open to embedded/IoT internships and full‑time roles. Write to me or ping on LinkedIn.</p>
+          <ul class="list-unstyled fs-5">
+            <li>✉️ mariselvam1004@gmail.com</li>
+            <li>📞 +91 82209 93528</li>
+            <li>🔗 linkedin.com/in/mariselvam-ganesan-9192a12a0</li>
+            <li>🐙 github.com/mariselvamganesan222</li>
+          </ul>
+        </div>
+        <div class="col-lg-6">
+          <div class="cardx p-4 reveal">
+            <form action="https://formspree.io/f/mnqeyyrl" method="POST">
+              <div class="row g-3">
+                <div class="col-md-6"><input class="form-control form-control-lg" name="name" placeholder="Your Name" required></div>
+                <div class="col-md-6"><input class="form-control form-control-lg" name="email" type="email" placeholder="Your Email" required></div>
+                <div class="col-12"><input class="form-control form-control-lg" name="subject" placeholder="Subject" required></div>
+                <div class="col-12"><textarea class="form-control" name="message" rows="5" placeholder="Message" required></textarea></div>
+                <div class="col-12"><button class="btn btn-brand btn-lg w-100" type="submit">Send Message</button></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-4 text-center">
+    <div class="container small">© 2025 G. Mariselvam — Embedded Engineer Portfolio • Bright Modern Theme</div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+  <script>
+    // Typed
+    new Typed('#typed',{strings:['Embedded Engineer Fresher','ESP32 • STM32 • MSP430','IoT • Sensors • Real‑time Systems'], typeSpeed:45, backSpeed:26, loop:true});
+
+    // Swiper
+    const swiper = new Swiper('.mySwiper',{slidesPerView:1.1, spaceBetween:16, centeredSlides:true, loop:true, autoplay:{delay:2500}, pagination:{el:'.swiper-pagination', clickable:true},
+      breakpoints:{768:{slidesPerView:2}, 1200:{slidesPerView:3}}});
+
+    // Lightbox
+    GLightbox({ touchNavigation:true, loop:true });
+
+    // GSAP reveal
+    const els=[...document.querySelectorAll('.reveal')];
+    els.forEach(el=>{
+      gsap.fromTo(el,{y:20,opacity:0},{y:0,opacity:1,duration:.8,scrollTrigger:{trigger:el,start:'top 85%'}});
+    });
+
+    // Navbar active link on scroll (simple)
+    const sections = document.querySelectorAll('section[id], header[id]');
+    const links = document.querySelectorAll('.navbar .nav-link');
+    window.addEventListener('scroll', () => {
+      let current='';
+      sections.forEach(sec=>{ const top=window.scrollY; if(top >= sec.offsetTop - 120) current = sec.getAttribute('id'); });
+      links.forEach(a=>{ a.classList.toggle('active', a.getAttribute('href') === '#'+current); });
+    });
+    // Animate Hero Photo Ring (subtle pulse)
+gsap.to(".photo-ring", {
+  scale: 1.05,
+  duration: 2,
+  repeat: -1,
+  yoyo: true,
+  ease: "power1.inOut"
+});
+
+// Animate section titles (slide from left with color glow)
+gsap.utils.toArray(".section-title").forEach((title) => {
+  gsap.from(title, {
+    scrollTrigger: {
+      trigger: title,
+      start: "top 80%"
+    },
+    x: -80,
+    opacity: 0,
+    duration: 0.8,
+    ease: "power3.out"
+  });
+});
+
+// Cards lift on scroll
+gsap.utils.toArray(".cardx").forEach((card) => {
+  gsap.from(card, {
+    scrollTrigger: {
+      trigger: card,
+      start: "top 85%"
+    },
+    y: 50,
+    opacity: 0,
+    duration: 0.7,
+    ease: "back.out(1.7)"
+  });
+});
+
+// Certificates pop-in (scale)
+gsap.utils.toArray("#certs img").forEach((img) => {
+  gsap.from(img, {
+    scrollTrigger: {
+      trigger: img,
+      start: "top 90%"
+    },
+    scale: 0.8,
+    opacity: 0,
+    duration: 0.6,
+    ease: "power2.out"
+  });
+});
+
+// Floating navbar on scroll (fade background in/out)
+gsap.to(".navbar", {
+  backgroundColor: "rgba(255,255,255,0.95)",
+  scrollTrigger: {
+    trigger: "body",
+    start: "top top",
+    end: "bottom top",
+    toggleActions: "play none none reverse"
+  }
+});
+
+  </script>
+</body>
+</html>
